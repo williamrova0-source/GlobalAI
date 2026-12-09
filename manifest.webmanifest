@@ -1,0 +1,9 @@
+{
+  "name": "GlobalAI",
+  "short_name": "GlobalAI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#142b48",
+  "description": "Outil simple de création de contenus en français et en malagasy."
+}

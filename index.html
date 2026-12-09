@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b48">
+  <meta name="description" content="GlobalAI aide à créer des idées de publications, publicités et contenus.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>GlobalAI — Your AI, your opportunity</title>
+  <style>
+    :root{--navy:#142b48;--blue:#2563eb;--bg:#f3f6fb;--ink:#172337;--muted:#66758a}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--navy);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+    .wrap{max-width:760px;margin:auto;padding:0 14px}
+    .brand{font-size:26px;font-weight:800;letter-spacing:.2px}.tag{color:#d5e4f5;font-size:14px;margin-top:4px}
+    main{padding:18px 0 34px}.card{background:white;border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 5px 22px #10243b0d}
+    h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+    label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}
+    select,input,textarea{width:100%;border:1px solid #d8e0eb;border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:95px;resize:vertical}
+    button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer}
+    .primary{background:var(--blue);color:white;width:100%;margin-top:14px}.secondary{background:#eaf0fa;color:var(--navy)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool{background:#eef3fb;color:#1d3b63;text-align:left;min-height:68px}
+    .tool small{display:block;color:#64748b;font-weight:500;margin-top:4px}
+    #output{white-space:pre-wrap;line-height:1.55;background:#f7f9fc;border-radius:12px;padding:14px;min-height:90px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+    @media(max-width:390px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">🌍 GlobalAI</div>
+  <div class="tag" id="tagline">Your AI. Your opportunity.</div>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <label for="lang" id="languageLabel">Langue / Fiteny</label>
+    <select id="lang"><option value="fr">Français</option><option value="mg">Malagasy</option></select>
+    <h2 id="chooseTitle" style="margin-top:18px">Que veux-tu créer ?</h2>
+    <div class="grid">
+      <button class="tool" data-kind="ad">📣 <span id="adLabel">Publicité</span><small id="adSub">Pour un produit ou service</small></button>
+      <button class="tool" data-kind="post">✍️ <span id="postLabel">Publication</span><small id="postSub">Pour Facebook ou Instagram</small></button>
+      <button class="tool" data-kind="video">🎬 <span id="videoLabel">Idée vidéo</span><small id="videoSub">Un petit scénario</small></button>
+      <button class="tool" data-kind="product">🛍️ <span id="productLabel">Description produit</span><small id="productSub">Présenter ce que tu vends</small></button>
+    </div>
+  </section>
+  <section class="card">
+    <h2 id="detailsTitle">Décris ton activité</h2>
+    <label for="business" id="businessLabel">Nom du commerce ou du projet</label>
+    <input id="business" placeholder="Ex. : Boutique de vêtements">
+    <label for="details" id="detailsLabel">Produit, service et avantage principal</label>
+    <textarea id="details" placeholder="Ex. : T-shirts confortables, plusieurs tailles, livraison disponible..."></textarea>
+    <label for="audience" id="audienceLabel">À qui veux-tu t'adresser ?</label>
+    <input id="audience" placeholder="Ex. : étudiants, familles, clients locaux">
+    <button class="primary" id="generate">Créer mon texte</button>
+    <p class="muted" id="note">Cette première version utilise des modèles intégrés. Elle ne se connecte pas encore à une IA en ligne.</p>
+  </section>
+  <section class="card">
+    <h2 id="resultTitle">Ton résultat</h2>
+    <div id="output" aria-live="polite">Ton contenu apparaîtra ici.</div>
+    <button class="secondary" id="copy" style="margin-top:12px;width:100%">Copier le texte</button>
+    <p class="muted" id="privacy">Tes informations restent dans cette page et ne sont envoyées à aucun serveur.</p>
+  </section>
+  <footer>GlobalAI • Version prototype 0.1</footer>
+</main>
+<script>
+const translations={
+fr:{tag:"Your AI. Your opportunity.",language:"Langue",choose:"Que veux-tu créer ?",ad:"Publicité",adSub:"Pour un produit ou service",post:"Publication",postSub:"Pour Facebook ou Instagram",video:"Idée vidéo",videoSub:"Un petit scénario",product:"Description produit",productSub:"Présenter ce que tu vends",details:"Décris ton activité",business:"Nom du commerce ou du projet",detailsLabel:"Produit, service et avantage principal",audience:"À qui veux-tu t'adresser ?",generate:"Créer mon texte",note:"Cette première version utilise des modèles intégrés. Elle ne se connecte pas encore à une IA en ligne.",result:"Ton résultat",empty:"Ton contenu apparaîtra ici.",copy:"Copier le texte",copied:"Texte copié !",privacy:"Tes informations restent dans cette page et ne sont envoyées à aucun serveur.",place:"Ex. : Boutique de vêtements",detailPlace:"Ex. : T-shirts confortables, plusieurs tailles, livraison disponible...",audPlace:"Ex. : étudiants, familles, clients locaux",need:"Ajoute au moins une description de ton produit ou service.",cta:"Contacte-nous pour en savoir plus !",adTpl:(b,d,a)=>`✨ Découvrez ${b||"notre activité"} !\n\n${d}\n\nNous sommes là pour ${a||"vous"} avec une offre qui mérite votre attention.\n\n${"📩 "+ "Contacte-nous pour en savoir plus !"}`,postTpl:(b,d,a)=>`Bonjour ${a||à tous} ! 👋\n\nVoici ${b||"notre nouveauté"} : ${d}\n\nIntéressé(e) ? Écris-nous en message privé. Merci pour votre confiance !`,videoTpl:(b,d,a)=>`VIDÉO COURTE — ${b||"Présentation"}\n1. Accroche : « Tu recherches quelque chose de pratique ? »\n2. Montre le produit ou le service : ${d}\n3. Explique à qui cela peut servir : ${a||"à tes clients"}\n4. Termine par : « Écris-nous pour les détails ! »`,productTpl:(b,d,a)=>`${b||"Notre produit"}\n\n${d}\n\nIdéal pour : ${a||"les personnes intéressées"}.\nContacte-nous pour connaître les détails et la disponibilité.`},
+mg:{tag:"Ny hevitrao. Ny fahafahanao.",language:"Fiteny",choose:"Inona no tianao hoforonina?",ad:"Dokam-barotra",adSub:"Ho an'ny vokatra na tolotra",post:"Lahatsoratra",postSub:"Ho an'ny Facebook na Instagram",video:"Hevitra vidéo",videoSub:"Tantara fohy",product:"Mombamomba ny vokatra",productSub:"Fampahafantarana izay amidinao",details:"Lazao ny momba ny asanao",business:"Anaran'ny fivarotana na tetikasa",detailsLabel:"Vokatra, tolotra ary tombony lehibe",audience:"Ho an'iza ity hafatra ity?",generate:"Mamorona lahatsoratra",note:"Ity kinova voalohany ity dia mampiasa modely efa ao anatiny. Tsy mbola mifandray amin'ny IA an-tserasera izy.",result:"Vokatra",empty:"Hiseho eto ny lahatsoratrao.",copy:"Adikao ny lahatsoratra",copied:"Voadika!",privacy:"Mijanona ato amin'ity pejy ity ny fampidiranao ary tsy alefa any amin'ny serveur.",place:"Ohatra: Fivarotana akanjo",detailPlace:"Ohatra: Akanjo milamina, habe maro, misy fanaterana...",audPlace:"Ohatra: Mpianatra, fianakaviana, mpanjifa eto an-toerana",need:"Ampidiro farafahakeliny ny famaritana ny vokatra na tolotra.",cta:"Mifandraisa aminay raha mila fanazavana!",adTpl:(b,d,a)=>`✨ Fantaro ny ${b||"tolotray"} !\n\n${d}\n\nVonona hanampy ${a||"anao"} izahay.\n\n📩 Mifandraisa aminay raha mila fanazavana!`,postTpl:(b,d,a)=>`Manao ahoana ${a||rehetra} ! 👋\n\nIty ny ${b||"vaovaontsika"} : ${d}\n\nLiana ve ianao? Manorata hafatra aminay. Misaotra amin'ny fahatokisana!`,videoTpl:(b,d,a)=>`HEVITRA VIDEO FOHY — ${b||"Fampahafantarana"}\n1. Fanombohana: « Mitady zavatra mahasoa ve ianao? »\n2. Asehoy ny vokatra na tolotra: ${d}\n3. Lazao izay mety hahasoa azy: ${a||"ny mpanjifa"}\n4. Farano amin'ny hoe: « Manorata aminay raha mila fanazavana! »`,productTpl:(b,d,a)=>`${b||"Ny vokatray"}\n\n${d}\n\nMety ho an'ny: ${a||"izay liana"}.\nMifandraisa aminay hahafantarana ny antsipiriany sy ny fisiany.`}
+};
+let kind="ad";
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-kind]").forEach(btn=>btn.addEventListener("click",()=>{kind=btn.dataset.kind;document.querySelectorAll("[data-kind]").forEach(x=>x.style.outline="none");btn.style.outline="2px solid #2563eb"}));
+function setLang(){
+ const t=translations[$("lang").value];
+ const map={tagline:"tag",languageLabel:"language",chooseTitle:"choose",adLabel:"ad",adSub:"adSub",postLabel:"post",postSub:"postSub",videoLabel:"video",videoSub:"videoSub",productLabel:"product",productSub:"productSub",detailsTitle:"details",businessLabel:"business",detailsLabel:"detailsLabel",audienceLabel:"audience",generate:"generate",note:"note",resultTitle:"result",copy:"copy",privacy:"privacy"};
+ Object.entries(map).forEach(([id,key])=>$(id).textContent=t[key]);
+ $("business").placeholder=t.place;$("details").placeholder=t.detailPlace;$("audience").placeholder=t.audPlace;$("output").textContent=t.empty;
+}
+$("lang").addEventListener("change",setLang);
+$("generate").addEventListener("click",()=>{
+ const t=translations[$("lang").value], b=$("business").value.trim(),d=$("details").value.trim(),a=$("audience").value.trim();
+ if(!d){$("output").textContent=t.need;return}
+ const fn={ad:t.adTpl,post:t.postTpl,video:t.videoTpl,product:t.productTpl}[kind];
+ $("output").textContent=fn(b,d,a);
+});
+$("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText($("output").textContent);$("copy").textContent=translations[$("lang").value].copied;setTimeout(()=>$("copy").textContent=translations[$("lang").value].copy,1600)}
+ catch(e){$("output").focus?.();alert("Sélectionne le texte et copie-le manuellement.")}
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+setLang();
+</script>
+</body></html>
